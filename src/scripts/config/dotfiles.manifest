@@ -4,6 +4,7 @@
 
 # Symlinked home files — machine shells follow the clone on every pull.
 # .cargo links per file only: never the whole ~/.cargo tree (rustup owns it).
+link config/git/gitconfig ~/.gitconfig
 link home/.zshrc ~/.zshrc
 link home/.zshenv ~/.zshenv
 link home/.vimrc ~/.vimrc

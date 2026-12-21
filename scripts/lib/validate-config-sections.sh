@@ -79,6 +79,8 @@ validate_config_home() {
 
 validate_config_git() {
     section 'Git'
+    check_clone_path gitconfig "$HOME/.gitconfig"
+    check_path gitconfig-local "$HOME/.gitconfig.local"
     credential_helper="/usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret"
     if [[ -x "$credential_helper" ]]; then
         check_path git-credential-libsecret "$credential_helper"

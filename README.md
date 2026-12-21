@@ -1,7 +1,7 @@
 # Kali setup scripts
 
-[![License: MIT](https://img.shields.io/github/license/garretpatten/kali-setup-scripts?style=flat-square)](./LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/garretpatten/kali-setup-scripts/test-runner.yaml?branch=master&label=Kali%20CI&logo=github&style=flat-square)](https://github.com/garretpatten/kali-setup-scripts/actions/workflows/test-runner.yaml)
+[![License: MIT](https://img.shields.io/github/license/excubatio/kali-setup-scripts?style=flat-square)](./LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/excubatio/kali-setup-scripts/test-runner.yaml?branch=master&label=Kali%20CI&logo=github&style=flat-square)](https://github.com/excubatio/kali-setup-scripts/actions/workflows/test-runner.yaml)
 [![Platform: Kali Linux](https://img.shields.io/badge/platform-Kali%20Linux-367BF0?style=flat-square&logo=kalilinux&logoColor=white)](https://www.kali.org)
 
 Provisioning for a personal Kali Linux environment: install scripts under
@@ -94,7 +94,7 @@ not enough.
 Node.js (NodeSource), nvm, Docker CE + Compose, rustup, Solargraph gem, Semgrep,
 Vue CLI, Cursor Agent CLI.
 
-**`~/Projects`**: `dev/projects.sh` clones every non-archived `garretpatten` repository (including `dotfiles`) by delegating to `git-scripts/clone-all.sh` from [system-scripts](https://github.com/garretpatten/system-scripts) (bootstrapped on demand); export `GITHUB_TOKEN` to include private repositories.
+**`~/Projects`**: `dev/projects.sh` clones every non-archived `excubatio` repository (including `dotfiles`) by delegating to `git-scripts/clone-all.sh` from [system-scripts](https://github.com/excubatio/system-scripts) (bootstrapped on demand); export `GITHUB_TOKEN` to include private repositories.
 
 GitHub-release binaries (not in Kali/Debian repos): lazydocker (`dev/lazydocker.sh`),
 yazi (`dev/yazi.sh`), and Ghostty (`shell/ghostty.sh`, mkasberg amd64 .deb). lazygit
@@ -135,11 +135,13 @@ Symlinks and settings from the standalone dotfiles clone at `~/Projects/dotfiles
 `config/<app>/` tree under `~/.config/` (including `zsh/` for OS-specific shell snippets,
 plus `pip/` and `uv/` cooldown configs) except the `opencode` and `ghostty` hybrids (real
 directories with per-entry links and a generated Ghostty entry that includes `base.conf` +
-`linux.conf`); symlinks `.zshrc`, `.zshenv`, `.vimrc`, `.npmrc`, and
+`linux.conf`); symlinks `.gitconfig`, `.zshrc`, `.zshenv`, `.vimrc`, `.npmrc`, and
 `.cargo/config.toml` into the clone (per file — never the whole `.cargo` tree, because
 rustup owns `~/.cargo/bin`, `env`, and the registry; an existing file is backed up as
 `<file>.dotfiles-bak-<timestamp>`); copies `.bashrc` and VS Code settings if missing; and backs up a
-stale `~/.tmux.conf` shim so tmux reads `~/.config/tmux/tmux.conf`.
+stale `~/.tmux.conf` shim so tmux reads `~/.config/tmux/tmux.conf`. `gitconfig.sh` manages
+only `~/.gitconfig.local` (`git config -f`: credential helper, hooks path, signing key) —
+the symlinked dotfiles `gitconfig` carries the shared values and includes `~/.gitconfig.local`.
 Covers Neovim, btop, fastfetch, Kitty/Alacritty/Ghostty, Git, GNOME gsettings
 (skipped in CI without a GNOME session), UFW defaults and rules (LocalSend, Docker DNS,
 ufw-docker), home directory layout.
@@ -156,7 +158,7 @@ See [AGENTS.md](AGENTS.md) for contributor conventions, ShellCheck, and CI detai
 
 ## Maintainers
 
-[@garretpatten](https://github.com/garretpatten/)
+[@excubatio](https://github.com/excubatio/)
 
 _For questions, bug reports, or feature requests, please open an issue on this
 repository or contact the maintainer directly._

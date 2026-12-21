@@ -16,13 +16,13 @@ demand from the canonical URL). `~/.config` symlinks and home-file links/copies 
 at that clone — **never** at a nested copy of the dotfiles files inside this repository.
 `run-config.sh` and `master.sh` ensure the dotfiles clone before running config.
 Project repositories are cloned into `~/Projects` by `dev/projects.sh`, which delegates to
-the existing `git-scripts/clone-all.sh` from `garretpatten/system-scripts` (bootstrapped
+the existing `git-scripts/clone-all.sh` from `excubatio/system-scripts` (bootstrapped
 on demand) rather than maintaining its own repository list.
 
 ## Repository standards
 
-[garretpatten/github-standards](https://github.com/garretpatten/github-standards) is the
-**canonical source of truth** for how every `garretpatten` repository must be structured
+[excubatio/github-standards](https://github.com/excubatio/github-standards) is the
+**canonical source of truth** for how every `excubatio` repository must be structured
 and maintained: license, security policy, contributing, community files, README
 branding, CODEOWNERS, branch protection, pull requests, signed commits, Dependabot,
 dependency hygiene, secret hygiene, workflow permissions, action pinning, repository
@@ -30,9 +30,9 @@ metadata, CI and quality, and exceptions.
 
 - **Before starting any task**, read the current standards from the source of truth
   rather than from memory or a cached copy — they change over time. The standards index
-  is at <https://github.com/garretpatten/github-standards#standards-files>; fetch raw
+  is at <https://github.com/excubatio/github-standards#standards-files>; fetch raw
   files from
-  `https://raw.githubusercontent.com/garretpatten/github-standards/master/<standard>.md`
+  `https://raw.githubusercontent.com/excubatio/github-standards/master/<standard>.md`
   (via web fetch, `curl`, or `gh api`) and read every standard relevant to the task.
 - **While working**, apply the standards to every change: workflows, dependency files,
   community files, repository metadata, and commit practices must conform to the
@@ -42,7 +42,7 @@ metadata, CI and quality, and exceptions.
   summary. If an update would be large or ambiguous, propose it instead of applying it
   silently.
 - **Before finishing**, confirm the work satisfies the
-  [verification](https://github.com/garretpatten/github-standards/blob/master/verification.md)
+  [verification](https://github.com/excubatio/github-standards/blob/master/verification.md)
   standard and that local checks pass.
 - For a full compliance review, use the `github-audit` skill, which audits a repository
   against these standards and reports numbered findings.
@@ -50,14 +50,14 @@ metadata, CI and quality, and exceptions.
 ## Dotfiles clone
 
 Dotfiles come from the standalone clone of
-[garretpatten/dotfiles](https://github.com/garretpatten/dotfiles) at
+[excubatio/dotfiles](https://github.com/excubatio/dotfiles) at
 `~/Projects/dotfiles`; this repository carries no copy of them. Never vendor dotfiles
 files here or point a `$HOME` symlink anywhere but the clone.
 
 The tier model: state-free `config/<app>/` dirs are whole-dir symlinks into the clone;
 `opencode` and `ghostty` are hybrids (a real `~/.config/<app>/` with per-entry links,
 plus a generated Ghostty entry that `config-file`-includes `base.conf` + `linux.conf`);
-manifest `link` entries (`.zshrc`, `.zshenv`, `.vimrc`, `.npmrc`,
+manifest `link` entries (`.gitconfig`, `.zshrc`, `.zshenv`, `.vimrc`, `.npmrc`,
 `.cargo/config.toml`) are symlinks, `file` entries (`.bashrc`, VS Code settings) are
 copy-if-missing, and a stale `~/.tmux.conf` shim is backed up so tmux reads
 `~/.config/tmux/tmux.conf`. `ensure_dotfiles_clone` also inits the clone's pinned
