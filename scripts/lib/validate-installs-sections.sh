@@ -20,6 +20,7 @@ validate_cli_packages() {
     check_version eza eza --version
     check_version fd fdfind --version
     check_version git git --version
+    check_version git-lfs git-lfs --version
     check_version htop htop --version
     check_version jq jq --version
     check_version fzf fzf --version
